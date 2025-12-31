@@ -1,0 +1,340 @@
+{
+  "namespaces": [
+    {
+      "type": "namespace",
+      "name": "ATAS",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.Commissions",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1Commissions.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.ConnectorWebsocket",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1ConnectorWebsocket.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.Database",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1Database.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.Dom",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1Dom.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.Exceptions",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1Exceptions.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.Rebate",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1Rebate.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.SessionServer",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1SessionServer.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.Statistics",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1Statistics.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.TradeStatistics",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1TradeStatistics.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.DataFeedsCore.TradeStatistics.Matching",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1DataFeedsCore_1_1TradeStatistics_1_1Matching.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Indicators",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Indicators.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Indicators.Attributies",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Indicators_1_1Attributies.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Indicators.Drawing",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Indicators_1_1Drawing.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Indicators.Filters",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Indicators_1_1Filters.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Indicators.Filters.Converters",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Indicators_1_1Filters_1_1Converters.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Strategies",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Strategies.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Strategies.ATM",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Strategies_1_1ATM.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Strategies.Chart",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Strategies_1_1Chart.html"
+    },
+    {
+      "type": "namespace",
+      "name": "ATAS.Strategies.Editors",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceATAS_1_1Strategies_1_1Editors.html"
+    },
+    {
+      "type": "namespace",
+      "name": "OFT",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceOFT.html"
+    },
+    {
+      "type": "namespace",
+      "name": "OFT.Attributes",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceOFT_1_1Attributes.html"
+    },
+    {
+      "type": "namespace",
+      "name": "OFT.Attributes.Editors",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceOFT_1_1Attributes_1_1Editors.html"
+    },
+    {
+      "type": "namespace",
+      "name": "OFT.Attributes.Properties",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceOFT_1_1Attributes_1_1Properties.html"
+    },
+    {
+      "type": "namespace",
+      "name": "OFT.Core",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespaceOFT_1_1Core.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Editors",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Editors.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.Base",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1Base.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.Data",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1Data.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.Helpers",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1Helpers.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.Logic",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1Logic.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.Properties",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1Properties.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Base",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Base.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Data",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Data.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Helpers",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Helpers.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Logic",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Logic.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Logic.SignalsLogic",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Logic_1_1SignalsLogic.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Logic.ZonesLogic",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Logic_1_1ZonesLogic.html"
+    },
+    {
+      "type": "namespace",
+      "name": "PhantomFlow_SFP.Template.SetupLogic.Properties",
+      "classes": [],
+      "interfaces": [],
+      "enums": [],
+      "source_file": "namespacePhantomFlow__SFP_1_1Template_1_1SetupLogic_1_1Properties.html"
+    }
+  ]
+}

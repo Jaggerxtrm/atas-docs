@@ -1,0 +1,129 @@
+{
+  "type": "tutorial",
+  "title": "Dataseries",
+  "content_sections": [
+    {
+      "type": "text",
+      "content": ""
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "ValueDataSeries - numerical data"
+    },
+    {
+      "type": "text",
+      "content": "The ValueDataSeries is designed for storing the decimal data for each bar.\n It is added to each indicator by default.\n It has the following properties:"
+    },
+    {
+      "type": "text",
+      "content": "This DataSeries has next methods:"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "RangeDataSeries - ranges"
+    },
+    {
+      "type": "text",
+      "content": "The RangeDataSeries, each element of which represents RangeValue, where the minimum and maximum values are set."
+    },
+    {
+      "type": "text",
+      "content": "Main properties:"
+    },
+    {
+      "type": "text",
+      "content": "Example of the Bollinger Bands indicator that uses RangeDataSeries."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "PaintbarsDataSeries - bar colours"
+    },
+    {
+      "type": "text",
+      "content": "The PaintbarsDataSeries which allows setting colour for each bar. Each element of this DataSeries is a nullable Color.\n It has one property Visible which regulates the DataSeries visibility.\n Example of the HeikenAshi indicator, which uses this DataSeries. The PaintbarsDataSeries performs here the function of hiding standard bars with the help of setting a transparent colour."
+    },
+    {
+      "type": "text",
+      "content": "Example of the Barâs volume filter indicator which colours bars depending on their volumes."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "CandleDataSeries - candles"
+    },
+    {
+      "type": "text",
+      "content": "The CandleDataSeries designed for visualization of candles. Each element represents a Candle."
+    },
+    {
+      "type": "text",
+      "content": "Example of the indicator which displays an inverted chart:"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "CandlePartSeries"
+    },
+    {
+      "type": "text",
+      "content": "The CandlePartSeries represents a data series of decimal values derived from specific parts of an IndicatorCandle created by an ICandleCreator.\n This DataSeries enables the creation of a data series for extracting a specific candle parameter. In other words, it allows the generation of a dataset containing values of a particular parameter (such as the Open) based on a set of IndicatorCandle. Possible parameter types are represented in the DataSeriesType enum."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "IndicatorSeries"
+    },
+    {
+      "type": "text",
+      "content": "The IndicatorSeries represents a custom data series for an indicator, derived from BaseDataSeries<decimal>.\n This DataSeries serves as a wrapper for an indicator, allowing the retrieval of data from a specified indicator series through the IDataSeries interface. This feature is employed to use one indicator as a data source for another, facilitating the integration of indicators."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "PriceSelectionDataSeries - price selection"
+    },
+    {
+      "type": "text",
+      "content": "The PriceSelectionDataSeries, which present the PriceSelectionValue list for each bar, should be used for selection of the price levels in clusters and bars (similarly to selection of the Cluster Search indicator)."
+    },
+    {
+      "type": "text",
+      "content": "Example of use (selection of the clusters, which volume is higher than the one set by the filter):"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "ObjectDataSeries - any object"
+    },
+    {
+      "type": "text",
+      "content": "The ObjectDataSeries is designed to store any object.\n It could be used for convenient linking of various objects to the bars. It could also be used for communicating complex objects between indicators."
+    }
+  ],
+  "code_examples": [
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic class BollingerBands : Indicator\n{\n private readonly RangeDataSeries _band = new RangeDataSeries(\"BackGround\");\n private readonly StdDev _dev = new StdDev();\n \n private readonly SMA _sma = new SMA();\n private decimal _width;\n \n public int Period\n    {\n get => _sma.Period;\n set\n        {\n if (value <= 0)\n return;\n \n            _sma.Period = _dev.Period = value;\n            RecalculateValues();\n        }\n    }\n \n public decimal Width\n    {\n get => _width;\n set\n        {\n if (value <= 0)\n return;\n \n            _width = value;\n            RecalculateValues();\n        }\n    }\n \n public BollingerBands()\n    {\n        ((ValueDataSeries)DataSeries[0]).Color = Colors.Green;\n \n        DataSeries.Add(new ValueDataSeries(\"Up\")\n        {\n            VisualType = VisualMode.Line\n        });\n \n        DataSeries.Add(new ValueDataSeries(\"Down\")\n        {\n            VisualType = VisualMode.Line\n        });\n \n        DataSeries.Add(_band);\n        Period = 10;\n        Width = 1;\n    }\n \n protected override void OnCalculate(int bar, decimal value)\n    {\n        var sma = _sma.Calculate(bar, value);\n        var dev = _dev.Calculate(bar, value);\n \n this[bar] = sma;\n \n        DataSeries[1][bar] = sma + dev * Width;\n        DataSeries[2][bar] = sma - dev * Width;\n \n        _band[bar].Upper = sma + dev * Width;\n        _band[bar].Lower = sma - dev * Width;\n    }\n}\nATAS.Indicators.IndicatorBase class for custom indicators.Definition Indicator.cs:39\nATAS.Indicators.RangeDataSeriesRepresents a data series of range values, each element is a RangeValue.Definition RangeDataSeries.cs:21\nATAS.Indicators.ValueDataSeriesRepresents a data series of decimal values, each element is a decimal.Definition ValueDataSeries.cs:24\nATAS.IndicatorsDefinition FeatureId.cs:2"
+    },
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic class HeikenAshi : Indicator\n{\n    readonly CandleDataSeries _candles = new CandleDataSeries(\"Heiken Ashi\");\n    readonly PaintbarsDataSeries _bars = new PaintbarsDataSeries(\"Bars\"){ IsHidden = true };\n \n public HeikenAshi() : base(true)\n    {\n        DenyToChangePanel = true;\n        DataSeries[0] = _bars;\n        DataSeries.Add(_candles);\n    }\n \n protected override void OnCalculate(int bar, decimal value)\n    {\n        var candle = GetCandle(bar);\n        _bars[bar] = Colors.Transparent;\n \n if (bar == 0)\n        {\n            _candles[bar] = new Candle()\n            {\n Close = candle.Close,\n High = candle.High,\n Low = candle.Low,\n Open = candle.Open\n            };\n        }\n else\n        {\n            var prevCandle = _candles[bar - 1];\n            var close = (candle.Open + candle.Close + candle.High + candle.Low) * 0.25m;\n            var open = (prevCandle.Open + prevCandle.Close) * 0.5m;\n            var high = Math.Max(Math.Max(close, open), candle.High);\n            var low = Math.Min(Math.Min(close, open), candle.Low);\n \n            _candles[bar] = new Candle()\n            {\n Close = close,\n High = high,\n Low = low,\n Open = open,\n            };\n        }\n \n    }\n}\nATAS.Indicators.CandleDataSeriesRepresents a data series of candles. Each element in the series is a Candle.Definition CandleDataSeries.cs:20\nATAS.Indicators.CandleRepresents a candle in trading, which includes open, high, low, and close prices.Definition Candle.cs:7\nATAS.Indicators.PaintbarsDataSeriesRepresents a data series of paintbars, each element is a nullable Color value.Definition PaintbarsDataSeries.cs:17\nATAS.Indicators.DataSeriesType.Low@ LowRepresents a data series containing low prices.\nATAS.Indicators.DataSeriesType.High@ HighRepresents a data series containing high prices.\nATAS.Indicators.DataSeriesType.Open@ OpenRepresents a data series containing open prices.\nATAS.Indicators.DataSeriesType.Close@ CloseRepresents a data series containing closing prices."
+    },
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \n[DisplayName(\"Bar's volume filter\")]\npublic class BarVolumeFilter : Indicator\n{\n    #region Nested types\n \n public enum VolumeType\n    {\n        Volume,\n        Ticks,\n        Delta,\n        Bid,\n        Ask\n    }\n \n    #endregion\n \n private readonly PaintbarsDataSeries _paintBars = new PaintbarsDataSeries(\"Paint bars\");\n \n private int _minFilter ;\n private int _maxFilter = 100;\n private System.Windows.Media.Color _color = System.Windows.Media.Colors.Orange;\n private VolumeType _volumeType;\n \n   [Display(Name = \"Type\", Order = 5)]\n public VolumeType Type\n    {\n get => _volumeType;\n set { _volumeType = value; RecalculateValues(); }\n    }\n \n    [Display(Name = \"Minimum\", Order = 10)]\n public int MinFilter\n    {\n get => _minFilter;\n set { _minFilter = value;RecalculateValues(); }\n    }\n \n    [Display(Name = \"Maximum\", Order = 20)]\n public int MaxFilter\n    {\n get => _maxFilter;\n set { _maxFilter = value; RecalculateValues(); }\n    }\n \n    [Name = \"Color\", Order = 30)]\n public System.Windows.Media.Color FilterColor\n    {\n get => _color;\n set { _color = value; RecalculateValues(); }\n    }\n \n public BarVolumeFilter() : base(true)\n    {\n        DataSeries[0] = _paintBars;\n        _paintBars.IsHidden = true;\n        DenyToChangePanel = true;\n    }\n \n    #region Overrides of BaseIndicator\n \n protected override void OnCalculate(int bar, decimal value)\n    {\n        var candle = GetCandle(bar);\n        decimal volume = 0;\n \n switch (Type)\n        {\n case VolumeType.Volume:\n            {\n                volume = candle.Volume;\n break;\n            }\n case VolumeType.Ticks:\n            {\n                volume = candle.Ticks;\n break;\n            }\n case VolumeType.Delta:\n            {\n                volume = candle.Delta;\n break;\n            }\n case VolumeType.Bid:\n            {\n                volume = candle.Bid;\n break;\n            }\n case VolumeType.Ask:\n            {\n                volume = candle.Ask;\n break;\n            }\n default:\n throw new ArgumentOutOfRangeException();\n        }\n \n if (volume > _minFilter && volume <= _maxFilter)\n        {\n            _paintBars[bar] = _color;\n        }\n else\n        {\n            _paintBars[bar] = null;\n        }\n    }\n \n    #endregion\n}\nATAS.DataFeedsCore.OrderRepresents an order for trading on a financial exchange.Definition Order.cs:15\nATAS.Indicators.FilterColorRepresents a filter with a value type of CrossColor. Inherits from Filter<TValue, TFilter> where TVal...Definition FilterColor.cs:13"
+    },
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic class ReversalChart : Indicator\n{\n    readonly CandleDataSeries _reversalCandles = new CandleDataSeries(\"Candles\");\n \n public ReversalChart()\n    {\n        ((ValueDataSeries)DataSeries[0]).VisualType = VisualMode.Hide;\n        DataSeries.Add(_reversalCandles);\n        Panel = IndicatorDataProvider.NewPanel;\n    }\n \n protected override void OnCalculate(int bar, decimal value)\n    {\n        var candle = GetCandle(bar);\n        _reversalCandles[bar].High = -candle.High;\n        _reversalCandles[bar].Low = -candle.Low;\n        _reversalCandles[bar].Open = -candle.Open;\n        _reversalCandles[bar].Close = -candle.Close;\n    }\n}\nATAS.Indicators.IndicatorDataProviderImplementation of the IIndicatorDataProvider interface that provides access to various data and servi...Definition IndicatorDataProvider.cs:110\nATAS.Indicators.IndicatorDataProvider.NewPanelconst string NewPanelRepresents the name of a new panel.Definition IndicatorDataProvider.cs:119\nATAS.Indicators.VisualModeVisualModeRepresents the visual modes available for displaying data series on a chart.Definition VisualMode.cs:11"
+    },
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic class SampleClusterSearch : Indicator\n{\n private int _filter = 10;\n    readonly PriceSelectionDataSeries _priceSelectionSeries = new PriceSelectionDataSeries(\"Clusters Selection\");\n \n public int Filter\n    {\n get { return _filter; }\n set\n        {\n            _filter = value;\n            RecalculateValues();\n        }\n    }\n \n public SampleClusterSearch()\n    {\n        DataSeries.Add(_priceSelectionSeries);\n    }\n \n protected override void OnCalculate(int bar, decimal value)\n    {\n        var candle = GetCandle(bar);\n for (decimal price = candle.High; price >= candle.Low; price -= TickSize)\n        {\n            var volumeinfo = candle.GetPriceVolumeInfo(price);\n \n if (volumeinfo == null) \n continue;\n \n if (volumeinfo.Volume > _filter)\n            {\n                var values = _priceSelectionSeries[bar];\n                var priceSelection = values.FirstOrDefault(t => t.MinimumPrice == volumeinfo.Price);\n \n if (priceSelection == null)\n                    values.Add(new PriceSelectionValue(volumeinfo.Price) \n                    { \n                     VisualObject = ObjectType.Rectangle, \n                     Size = 10 \n                    });\n            }\n        }\n    }\n}\nATAS.Indicators.FilterGeneric filter class that implements the IFilterValue interface.Definition Filter.cs:232\nATAS.Indicators.PriceSelectionDataSeriesRepresents a data series of price selection values, each element is a synchronized list of PriceSelec...Definition PriceSelectionDataSeries.cs:18\nATAS.Indicators.PriceSelectionValueRepresents a class for defining price level selection in clusters and bars. Using in PriceSelectionDa...Definition PriceSelectionValue.cs:11\nATAS.Indicators.ObjectTypeObjectTypeEnumeration representing different types of graphic objects for PriceSelectionDataSeries.Definition ObjectType.cs:13"
+    }
+  ],
+  "related_topics": []
+}

@@ -1,0 +1,208 @@
+# DELTA ANALYSIS STRATEGY - DEVELOPMENT NOTES
+=======================================
+
+## Project Setup Instructions
+---------------------------
+
+1. Project Creation:
+   - Create a new C# Class Library (.NET Framework) project
+   - Target Framework: .NET Framework 4.8
+   - Project Name: Should match your strategy name (e.g., "DeltaAnalysisStrategy")
+
+2. Required NuGet Packages:
+   ```
+   ATAS.Platform.SDK
+   ```
+
+3. Required References:
+   - Add references to ATAS assemblies (usually found in ATAS installation directory):
+     * ATAS.Indicators
+     * ATAS.Strategies
+     * Utils.Common
+
+4. Project Structure:
+   ```
+   ProjectName/
+   ├── Properties/
+   │   └── AssemblyInfo.cs
+   ├── Indicators/           # Custom indicators if needed
+   ├── Utils/               # Helper classes
+   └── Strategies/          # Strategy classes
+   ```
+
+5. Assembly Configuration (AssemblyInfo.cs):
+   ```csharp
+   [assembly: AssemblyTitle("Your Strategy Name")]
+   [assembly: AssemblyDescription("Strategy Description")]
+   [assembly: AssemblyCompany("Your Company")]
+   [assembly: AssemblyProduct("Your Strategy Name")]
+   [assembly: AssemblyCopyright("Copyright © 2024")]
+   [assembly: AssemblyVersion("1.0.0.0")]
+   [assembly: AssemblyFileVersion("1.0.0.0")]
+   ```
+
+## Strategy Development Guidelines
+--------------------------------
+
+1. Base Class Selection:
+   - Use `ChartStrategy` for strategies that need chart visualization
+   - Use `Strategy` for strategies that don't need chart visualization
+
+2. Constructor Setup:
+   ```csharp
+   public class MyStrategy : ChartStrategy
+   {
+       public MyStrategy() : base(true)  // true enables real-time calculation
+       {
+           // Initialize here
+       }
+   }
+   ```
+
+3. Required Method Overrides:
+   ```csharp
+   protected override void OnCalculate(int bar, decimal value)
+   protected override void OnStarted()
+   protected override void OnStopping()
+   ```
+
+4. Indicator Integration:
+   - Create indicator instances in constructor
+   - Add indicator series to DataSeries collection
+   - Access indicator values through DataSeries
+
+5. Position Management:
+   - Check CurrentPosition before opening new positions
+   - Use OpenOrder() for synchronous order execution
+   - Track pending orders in a Dictionary<string, Order>
+   - Handle order status changes in OnOrderChanged()
+
+## Best Practices
+----------------
+
+1. Error Handling:
+   - Wrap calculations in try-catch blocks
+   - Log errors with this.LogInfo()
+   - Include stack traces for debugging
+
+2. Performance:
+   - Minimize object creation in OnCalculate
+   - Cache frequently used values
+   - Use efficient data structures
+
+3. Signal Generation:
+   - Process signals only on candle close
+   - Verify trading conditions before order execution
+   - Implement proper position size management
+
+4. Logging:
+   - Log all important events
+   - Include relevant data in log messages
+   - Use consistent log message format
+
+## Common Pitfalls to Avoid
+--------------------------
+
+1. Indicator Calculation:
+   - Don't manually calculate indicator values
+   - Let ATAS handle indicator updates
+   - Use proper type casting for indicator values
+
+2. Order Management:
+   - Don't use async/await for order execution
+   - Don't discard order tasks
+   - Always track pending orders
+
+3. Bar Processing:
+   - Don't process every tick unless needed
+   - Use _isNewCandle flag for candle-close logic
+   - Properly handle bar indexing
+
+4. Memory Management:
+   - Clear collections in OnInitialize
+   - Dispose resources properly
+   - Avoid memory leaks in event handlers
+
+## Testing Guidelines
+-------------------
+
+1. Development Environment:
+   - Use debug builds for development
+   - Enable detailed logging
+   - Test with different timeframes
+
+2. Testing Scenarios:
+   - Test strategy initialization
+   - Test signal generation
+   - Test order execution
+   - Test position management
+   - Test strategy stopping
+
+3. Production Deployment:
+   - Use release builds
+   - Minimize logging
+   - Verify all parameters
+   - Test with real market data
+
+## Deployment Instructions
+------------------------
+
+1. Build Configuration:
+   - Set platform target to x64
+   - Use Release configuration
+   - Enable code optimization
+
+2. Installation:
+   - Copy DLL to ATAS strategies folder
+   - Restart ATAS platform
+   - Verify strategy appears in list
+
+3. Configuration:
+   - Set appropriate parameters
+   - Verify indicator displays
+   - Test with paper trading
+
+## Troubleshooting
+-----------------
+
+1. Common Issues:
+   - Strategy not appearing in ATAS
+   - Indicator calculation errors
+   - Order execution failures
+   - Position tracking issues
+
+2. Debug Steps:
+   - Check log files
+   - Verify assembly references
+   - Test with minimal configuration
+   - Use breakpoints in development
+
+3. Support Resources:
+   - ATAS Documentation
+   - SDK Examples
+   - Support Forums
+   - API Reference
+
+## Version History
+-----------------
+
+1.0.0 (Initial Version):
+- Basic strategy implementation
+- DeltaTurnaround signal processing
+- Position management
+- Logging system
+
+## Future Enhancements
+---------------------
+
+1. Planned Features:
+   - Advanced position sizing
+   - Multiple timeframe analysis
+   - Risk management rules
+   - Performance analytics
+
+2. Optimization Ideas:
+   - Signal confirmation filters
+   - Dynamic parameter adjustment
+   - Machine learning integration
+   - Custom indicators 

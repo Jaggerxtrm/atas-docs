@@ -1,0 +1,67 @@
+{
+  "type": "tutorial",
+  "title": "Development of a user indicator",
+  "content_sections": [
+    {
+      "type": "text",
+      "content": ""
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "Basics"
+    },
+    {
+      "type": "text",
+      "content": "In order to develop a user indicator, it is necessary:"
+    },
+    {
+      "type": "text",
+      "content": "You can get examples from our GitHub repository here. You need to add the current version of ATAS.Indicators.dll in the references of this project."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "content": "Example of the indicator development"
+    },
+    {
+      "type": "text",
+      "content": "Create MyCustomIndicator class and inherit it from Indicator:"
+    },
+    {
+      "type": "text",
+      "content": "Identify the constructor. Add a required number of DataSeries if required. Each indicator has one ValueDataSeries by default. Add one more ValueDataSeries in this example."
+    },
+    {
+      "type": "text",
+      "content": "Identify the logic of the indicator operation. For example, we need an indicator, which shows maximum values of the incoming DataSeries for 10 recent bars:"
+    },
+    {
+      "type": "text",
+      "content": "The OnCalculate method is called for each bar in the history and, further on, it is called at each tick. All bars and values of the respective DataSeries have sequence numbers. Number 0 refers to the earliest chart bar, the next bar has number 1 and so on. Value, which is passed to this method, depends on Source, which a user can select. Open, High, Low and Close of candles and value of other indicators could be used as the source."
+    },
+    {
+      "type": "text",
+      "content": "There could be situations when an indicator doesnât need to have a possibility to select the source (for example, these are indicators, which use only the candle data in their calculations). In such a case, the Select section could be hidden. To do it, it is necessary to call the basic constructor with the true parameter."
+    }
+  ],
+  "code_examples": [
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic class MyCustomIndicator : Indicator\n{\n protected override void OnCalculate(int bar, decimal value)\n    {\n \n    }\n}\nATAS.Indicators.IndicatorBase class for custom indicators.Definition Indicator.cs:39\nATAS.IndicatorsDefinition FeatureId.cs:2"
+    },
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic MyCustomIndicator() : Indicator\n{\n    DataSeries.Add(new ValueDataSeries(\"Values\"));\n}\nATAS.Indicators.BaseIndicator.Addvoid Add(Indicator indicator)Adds an indicator to the list of used indicators by this indicator.Definition BaseIndicator.cs:443\nATAS.Indicators.ValueDataSeriesRepresents a data series of decimal values, each element is a decimal.Definition ValueDataSeries.cs:24"
+    },
+    {
+      "language": "csharp",
+      "code": "using ATAS.Indicators;\n \npublic MyCustomIndicator() : Indicator\n{\n protected override void OnCalculate(int bar, decimal value)\n    {\n        var period = 10;\n        var start = Math.Max(0, bar - Period + 1);\n        var count = Math.Min(bar + 1, Period);\n        var max = (decimal)SourceDataSeries[start];\n for (var i = start + 1; i < start + count; i++)\n        {\n            max = Math.Max(max, (decimal)SourceDataSeries[i]);\n        }\n \n this[bar] = max;\n    }\n}"
+    },
+    {
+      "language": "csharp",
+      "code": "public MyCustomIndicator(): base(true)\n{\n \n}"
+    }
+  ],
+  "related_topics": []
+}

@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2024-12-30 19:16:19",
+    "source": "ATAS Documentation"
+  },
+  "documentation_map": {
+    "core_concepts": {
+      "indicators": "indicators/index.json",
+      "strategies": "strategies/index.json",
+      "data_series": "data_series/index.json",
+      "graphics": "graphics/index.json",
+      "chart_management": "chart_management/index.json"
+    },
+    "api_reference": {
+      "classes": "api/classes/index.json",
+      "functions": "api/functions/index.json",
+      "enums": "api/enums/index.json",
+      "hierarchy": "api/hierarchy.json"
+    },
+    "search_indexes": {
+      "symbols": "indexes/symbols.json",
+      "methods": "indexes/methods.json",
+      "properties": "indexes/properties.json",
+      "keywords": "indexes/keywords.json"
+    },
+    "relationships": {
+      "class_hierarchy": "relationships/class_hierarchy.json",
+      "interface_implementations": "relationships/interface_implementations.json",
+      "component_dependencies": "relationships/component_dependencies.json"
+    },
+    "quick_access": {
+      "common_patterns": "quick_access/common_patterns.json",
+      "entry_points": "quick_access/entry_points.json",
+      "examples": "quick_access/examples.json",
+      "type_mappings": "quick_access/type_mappings.json",
+      "error_patterns": "quick_access/error_patterns.json"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "type": "method_pattern",
+    "pattern": "public_0_params",
+    "frequency": 2914,
+    "description": "Common method pattern appearing 2914 times"
+  },
+  {
+    "type": "method_pattern",
+    "pattern": "public_4_params",
+    "frequency": 19,
+    "description": "Common method pattern appearing 19 times"
+  },
+  {
+    "type": "method_pattern",
+    "pattern": "public_7_params",
+    "frequency": 4,
+    "description": "Common method pattern appearing 4 times"
+  },
+  {
+    "type": "method_pattern",
+    "pattern": "public_2_params",
+    "frequency": 94,
+    "description": "Common method pattern appearing 94 times"
+  },
+  {
+    "type": "method_pattern",
+    "pattern": "public_3_params",
+    "frequency": 21,
+    "description": "Common method pattern appearing 21 times"
+  },
+  {
+    "type": "method_pattern",
+    "pattern": "public_5_params",
+    "frequency": 10,
+    "description": "Common method pattern appearing 10 times"
+  },
+  {
+    "type": "method_pattern",
+    "pattern": "public_1_params",
+    "frequency": 170,
+    "description": "Common method pattern appearing 170 times"
+  }
+]

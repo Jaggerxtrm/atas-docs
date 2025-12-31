@@ -1,0 +1,49 @@
+Ok, let's put a guide for the old me.  To import all the dll's for a ATAS strategy, you must do this:
+
+1. create a new project "WPF Class Library" in Visual Studio 2022
+
+2. Import these dll's from the ATAS folder:
+
+ATAS.Types.dll
+ATAS.Indicators.dll
+ATAS.QuikStarter.dll
+ATAS.DataFeedsCore.dll
+ATAS.Strategies.dll
+ATAS.Indicators.Technical.dll
+ATAS.Indicators.Other.dll
+OFT.Core.dll
+OFT.Attributes.dll
+OFT.Controls.dll
+OFT.SystemStatistics.dll
+OFT.TradingTechnology.dll
+OFT.Platform.Core.dll
+OFT.Platform.dll
+Utils.Windows.dll
+Utils.Common.dll
+
+3. Add these imports (some are not needed but after adding these it finally worked)
+
+using System.ComponentModel.DataAnnotations;
+using System.Resources;
+using System.Runtime.Intrinsics.X86;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Drawing;
+
+using ATAS.Strategies;
+using ATAS.Indicators;
+using ATAS.Types;
+using ATAS.Indicators.Technical;
+using ATAS.Indicators.Other;
+using ATAS.DataFeedsCore;
+using ATAS.QuikStarter;
+using ATAS.Indicators.Technical.Properties;
+
+using Utils.Common;
+using Utils.Common.Logging;
+using Utils.Windows;
+
+using OFT.Core;
+using OFT.Platform;
+using OFT.Platform.Core;
+using OFT.Platform.DrawingObjects;
